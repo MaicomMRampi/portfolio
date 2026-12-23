@@ -61,10 +61,10 @@ function StackCanvas() {
       return Math.min(Math.max(ratio, 0), 1) * (layers.length + 1);
     };
 
-    import("@/components/three/createStackScene")
-      .then(({ createStackScene }) => {
+    import("@/components/liquid/createLiquidScene")
+      .then(({ createLiquidScene }) => {
         if (cancelled) return;
-        const scene = createStackScene(container, { getProgress, reduced });
+        const scene = createLiquidScene(container, { getProgress, reduced });
         const observer = new IntersectionObserver(([entry]) =>
           scene.setActive(entry.isIntersecting),
         );
@@ -83,7 +83,7 @@ function StackCanvas() {
     };
   }, [reduced]);
 
-  // No celular a máscara apaga a pilha antes de chegar no texto
+  // No celular a máscara apaga a escultura antes de chegar no texto
   return (
     <div
       ref={ref}
@@ -154,14 +154,14 @@ export default function StackStory() {
   return (
     <div data-track className="relative isolate bg-night text-fog" id="inicio">
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        {/* Luz azul atrás da pilha */}
+        {/* Luz azul atrás da escultura */}
         <div className="absolute inset-0 -z-10">
           <div className="sticky top-0 h-svh bg-[radial-gradient(60%_60%_at_50%_34%,#0a1734_0%,transparent_70%)] lg:bg-[radial-gradient(46%_62%_at_71%_50%,#0a1734_0%,transparent_72%)]" />
         </div>
         <StackCanvas />
       </div>
 
-      {/* Abertura: o nome fica atrás da pilha, o resto na frente */}
+      {/* Abertura: o nome fica atrás da escultura, o resto na frente */}
       <section className="wrap-page flex min-h-svh flex-col justify-between pb-8 pt-24 sm:pt-28 lg:pb-12">
         <h1
           aria-label="Maicom Rampi"
