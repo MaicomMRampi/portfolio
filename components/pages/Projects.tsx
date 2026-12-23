@@ -35,7 +35,7 @@ const projects = [
 
 const more = [
   {
-    group: "Sistemas na MHNET",
+    group: "Sistemas desenvolvidos",
     columns: "lg:grid-cols-3",
     items: [
       {
